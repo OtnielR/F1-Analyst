@@ -12,32 +12,53 @@ type TableProps<T> = {
 
 export default function Table<T>({ data, columns }: TableProps<T>) {
     return (
-        <>
-            <div className="w-full bg-white rounded-xl px-2 py-6">
-                <table className="w-full">
-                    <thead className="bg-[#F4F4FB] rounded-xl">
-                        <tr className="h-8">
+        <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+            <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse">
+                    <thead className="bg-[#F4F4FB] border-b border-gray-100">
+                        <tr>
                             {columns.map((col, i) => (
-                                <th className="text-left px-2 " key={i}>
+                                <th
+                                    className="text-left px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 whitespace-nowrap"
+                                    key={i}
+                                >
                                     {col.header}
                                 </th>
                             ))}
                         </tr>
-
                     </thead>
-                    <tbody>
-                        {data.map((row, i) => (
-                            <tr className={`h-8 py-4 px-4 ${i % 2 == 0 ? "bg-white" : "bg-white"}`} key={i}>
-                                {columns.map((col, j) => (
-                                    <td className={`text-left px-2 `} key={j} >
-                                        {typeof col.accessor === "function" ? col.accessor(row) : String(row[col.accessor])}
-                                    </td>
-                                ))}
+                    <tbody className="divide-y divide-gray-100">
+                        {data.length === 0 ? (
+                            <tr>
+                                <td
+                                    colSpan={columns.length}
+                                    className="px-4 py-8 text-center text-sm text-gray-500"
+                                >
+                                    No data available.
+                                </td>
                             </tr>
-                        ))}
+                        ) : (
+                            data.map((row, i) => (
+                                <tr
+                                    className="bg-white hover:bg-[#F9F8FF] transition-colors"
+                                    key={i}
+                                >
+                                    {columns.map((col, j) => (
+                                        <td
+                                            className="text-left px-4 py-3.5 text-sm text-gray-700 whitespace-nowrap"
+                                            key={j}
+                                        >
+                                            {typeof col.accessor === "function"
+                                                ? col.accessor(row)
+                                                : String(row[col.accessor] ?? "-")}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))
+                        )}
                     </tbody>
                 </table>
             </div>
-        </>
+        </div>
     )
 }

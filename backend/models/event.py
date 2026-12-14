@@ -1,3 +1,5 @@
+from slugify import slugify
+
 from config.db import db
 
 
@@ -37,5 +39,14 @@ class Event(db.Model):
 
     __table_args__ = (db.UniqueConstraint("year", "round_number", name="uq_event"),)
 
+    @property
+    def slug(self) -> str:
+        return slugify(self.event_name or self.official_event_name or str(self.round_number))
+
     def to_dict(self):
-        return {"id": self.id, "year": self.year, "round_number": self.round_number}
+        return {
+            "id": self.id,
+            "year": self.year,
+            "round_number": self.round_number,
+            "slug": self.slug,
+        }

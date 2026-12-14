@@ -1,6 +1,6 @@
 import api from "./axios";
 
-export async function getSeason(year: String) {
+export async function getSeason(year: string) {
   try {
     const response = await api.post("/season/details", {
       year: year

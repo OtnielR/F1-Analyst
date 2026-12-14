@@ -1,5 +1,4 @@
 import { Calendar } from "lucide-react"
-import { useState, useEffect } from "react"
 import { getCurrentDate } from "../../../utils/date"
 
 type HeaderProps = {
@@ -8,36 +7,22 @@ type HeaderProps = {
 }
 
 export default function Header({ title, subtitle }: HeaderProps) {
-    const [currentDate, setCurrentDate] = useState<string>("")
-
-    useEffect(() => {
-        async function fetchData() {
-            const date = getCurrentDate()
-
-            setCurrentDate(date)
-        }
-
-        fetchData()
-
-    })
-
+    const currentDate = getCurrentDate()
 
     return (
-        <>
-            <div className=" flex justify-between items-center mb-4">
-                <div className="flex flex-col">
-                    <p className="text-2xl font-bold">{title}</p>
-                    <p className="text-md text-gray-500">{subtitle}</p>
-                </div>
-                <div className=" flex items-center px-2 py-1 rounded-lg">
-                    <div >
-                        <Calendar className="w-2/3"></Calendar>
-                    </div>
-                    <div>
-                        <p className="text-sm">{currentDate}</p>
-                    </div>
-                </div>
+        <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 pb-2">
+            <div className="flex flex-col gap-0.5 min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight truncate">
+                    {title}
+                </h1>
+                <p className="text-sm sm:text-base text-gray-500 break-words">
+                    {subtitle}
+                </p>
             </div>
-        </>
+            <div className="inline-flex items-center self-start sm:self-auto gap-2 bg-white border border-gray-100 shadow-xs px-3.5 py-2 rounded-full text-gray-600 shrink-0">
+                <Calendar className="w-4 h-4 text-[#551FFF]" />
+                <span className="text-xs sm:text-sm font-medium">{currentDate}</span>
+            </div>
+        </header>
     )
 }

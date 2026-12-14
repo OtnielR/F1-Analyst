@@ -11,7 +11,7 @@ import type { Event } from "../types/event"
 import type { Season } from "../types/season"
 
 const title: string = "Event Schedule"
-const subtitle: string = "Information about f1 schedule"
+const subtitle: string = "Information about F1 schedule"
 
 export default function EventSchedule() {
   const [year, setYear] = useState<string>(getCurrentYear())
@@ -21,31 +21,30 @@ export default function EventSchedule() {
 
   useEffect(() => {
     async function fetchData() {
+      setLoading(true)
+      const [schedules, seasonData]: [Event[], Season] = await Promise.all([
+        getEventSchedule(year),
+        getSeason(year),
+      ])
 
-      const schedules: Event[] = await getEventSchedule(year)
-      const season: Season = await getSeason(year)
-
-      setSeason(season)
-      setEventSchedule(schedules)
+      setSeason(seasonData)
+      setEventSchedule(Array.isArray(schedules) ? schedules : [])
       setLoading(false)
     }
 
     fetchData()
   }, [year])
 
-
   return (
     <>
-      <Header title={title} subtitle={subtitle}></Header>
-      {season && <EventDetails season={season}></EventDetails>}
+      <Header title={title} subtitle={subtitle} />
 
-      <EventFilter year={year} setYear={setYear}></EventFilter>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        {season && <EventDetails season={season} />}
+        <EventFilter year={year} setYear={setYear} />
+      </div>
 
-      {loading ?
-        <Loading /> :
-        <EventTable events={eventSchedule}></EventTable>
-      }
-
+      {loading ? <Loading /> : <EventTable events={eventSchedule} />}
     </>
   )
 }

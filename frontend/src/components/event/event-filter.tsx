@@ -5,20 +5,29 @@ type EventFilterProps = {
     setYear: Dispatch<SetStateAction<string>>
 }
 
-export default function EventFilter({ year, setYear }: EventFilterProps) {
+const YEARS = ["2026", "2025", "2024", "2023", "2022"]
 
+export default function EventFilter({ year, setYear }: EventFilterProps) {
     return (
-        <>
-            <div className="max-w-sm ">
-                <p className="block mb-2.5 text-md font-medium text-heading">Year</p>
-                <select value={year} onChange={(e) => setYear(e.target.value)} id="countries" className="block w-1/2 px-4 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-md rounded-xl focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
-                    <option value="2026">2026</option>
-                    <option value="2025">2025</option>
-                    <option value="2024">2024</option>
-                    <option value="2025">2023</option>
-                    <option value="2022">2022</option>
-                </select>
-            </div>
-        </>
+        <div className="w-full sm:w-48">
+            <label
+                htmlFor="season-year"
+                className="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500"
+            >
+                Season Year
+            </label>
+            <select
+                id="season-year"
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="block w-full px-4 py-2.5 bg-white border border-gray-200 text-gray-900 text-sm font-medium rounded-xl shadow-xs focus:outline-none focus:ring-2 focus:ring-[#551FFF]/30 focus:border-[#551FFF] cursor-pointer"
+            >
+                {YEARS.map((y) => (
+                    <option key={y} value={y}>
+                        {y}
+                    </option>
+                ))}
+            </select>
+        </div>
     )
 }

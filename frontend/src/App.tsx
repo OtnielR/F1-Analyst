@@ -14,12 +14,12 @@ function App() {
     <>
       <BrowserRouter>
         <Sidebar >
-          <div className="w-full flex flex-col gap-4 px-4 py-4">
+          <div className="w-full min-w-0 flex flex-col gap-5 px-3 py-4 sm:px-6 sm:py-6 max-w-7xl mx-auto">
             <Routes>
               <Route path="/" element={<Home />}></Route>
               <Route path="/event-schedule" element={<EventSchedule />}></Route>
-              <Route path="/session-results/:year/:round/:session" element={<SessionResults />}></Route>
-              <Route path="/event-details/:year/:round" element={<EventDetails />}></Route>
+              <Route path="/session-results/:year/:slug/:session" element={<SessionResults />}></Route>
+              <Route path="/event-details/:year/:slug" element={<EventDetails />}></Route>
             </Routes>
           </div>
         </Sidebar>

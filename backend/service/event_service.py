@@ -1,3 +1,4 @@
+from slugify import slugify
 from sqlalchemy.exc import IntegrityError
 
 from config.db import db
@@ -17,15 +18,31 @@ class EventService:
         return Event.query.all()
 
     @staticmethod
-    def get_event(year: str, round_number: str):
-        event = Event.query.filter_by(year=year, round_number=round_number).first()
+    def _find_event_by_slug(year: str, target_slug: str):
+        events = Event.query.filter_by(year=year).all()
+        for ev in events:
+            if ev.slug == target_slug:
+                return ev
+            if ev.official_event_name and slugify(ev.official_event_name) == target_slug:
+                return ev
+        return None
 
+    @staticmethod
+    def get_event(year: str, round_number: str):
+        identifier = str(round_number).strip()
+        if identifier.isdigit():
+            event = Event.query.filter_by(year=year, round_number=identifier).first()
+            if event is not None:
+                return event
+            return EventService.create_event(year, identifier)
+
+        target_slug = slugify(identifier)
+        event = EventService._find_event_by_slug(year, target_slug)
         if event is not None:
             return event
 
-        event = EventService.create_event(year, round_number)
-
-        return event
+        EventService.get_event_schedule(year)
+        return EventService._find_event_by_slug(year, target_slug)
 
     @staticmethod
     def get_event_schedule(year: str):

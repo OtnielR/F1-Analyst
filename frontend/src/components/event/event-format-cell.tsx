@@ -7,17 +7,13 @@ type EventProps = {
 
 export function EventFormatCountryCell({ event }: EventProps) {
     return (
-        <>
-            <div className="flex flex-row justify-left items-center gap-1">
-                <div className="-translate-y-2">
-                    <ReactCountryFlag countryCode={event.country_code} svg></ReactCountryFlag>
-                </div>
-                <p>
-                    {event.country}
-                </p>
-            </div>
-
-        </>
+        <div className="flex flex-row items-center gap-2.5">
+            <ReactCountryFlag
+                countryCode={event.country_code}
+                svg
+                style={{ width: "1.25rem", height: "1.25rem", borderRadius: "2px" }}
+            />
+            <span className="text-gray-700">{event.country}</span>
+        </div>
     )
-
 }

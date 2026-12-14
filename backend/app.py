@@ -6,6 +6,7 @@ from routes.drivers_routes import drivers_bp
 from routes.event_routes import event_bp
 from routes.season_routes import season_bp
 from routes.session_routes import session_bp
+from routes.track_routes import track_bp
 
 
 def create_app():
@@ -24,6 +25,7 @@ def create_app():
     app.register_blueprint(season_bp)
     app.register_blueprint(event_bp)
     app.register_blueprint(drivers_bp)
+    app.register_blueprint(track_bp)
 
     # CORS
 

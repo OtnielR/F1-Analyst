@@ -18,17 +18,19 @@ def get_events():
 @event_bp.route("/details", methods=["POST"])
 def get_event():
     year = request.json.get("year")
-    round_number = request.json.get("round_number")
+    identifier = request.json.get("slug") or request.json.get("round_number")
 
     if year is None:
         return {"Error": "year is required"}, 200
-    if round_number is None:
-        return {"Error": "round number is required"}, 200
+    if identifier is None:
+        return {"Error": "slug or round_number is required"}, 200
 
     year = str(year)
-    round_number = str(round_number)
+    identifier = str(identifier)
 
-    event = EventService.get_event(year, round_number)
+    event = EventService.get_event(year, identifier)
+    if event is None:
+        return {"Error": "event not found"}, 404
 
     return event_schema.dump(event)
 

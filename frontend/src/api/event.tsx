@@ -1,6 +1,6 @@
 import api from "./axios";
 
-export async function getEventSchedule(year: String) {
+export async function getEventSchedule(year: string) {
   try {
     const response = await api.post("/event/schedule", {
       year: year
@@ -17,11 +17,11 @@ export async function getEventSchedule(year: String) {
 
 }
 
-export async function getEvent(year: string, roundNumber: string) {
+export async function getEvent(year: string, slugOrRound: string) {
   try {
     const response = await api.post("/event/details", {
       year: year,
-      round_number: roundNumber
+      slug: slugOrRound
     })
 
     const data = response.data

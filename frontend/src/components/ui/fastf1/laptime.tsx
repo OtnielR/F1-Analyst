@@ -1,4 +1,3 @@
-
 type LapTimeProps = {
     time: string
     isFastest: boolean
@@ -6,8 +5,12 @@ type LapTimeProps = {
 
 export default function LapTime({ time, isFastest }: LapTimeProps) {
     return (
-        <>
-            <p className={`${isFastest ? "text-purple-500" : "text-black"}`}>{time}</p>
-        </>
+        <span
+            className={`tabular-nums ${
+                isFastest ? "text-[#551FFF] font-semibold" : "text-gray-700"
+            }`}
+        >
+            {time}
+        </span>
     )
 }

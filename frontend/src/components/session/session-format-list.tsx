@@ -1,4 +1,5 @@
 import { convertSessionDate } from "../../utils/date"
+import { getEventSlug } from "../../utils/slug"
 import { Link } from "react-router-dom"
 import type { Event } from "../../types/event"
 
@@ -9,60 +10,56 @@ type FormatSessionListProps = {
     session_abbreviation: string
 }
 
-export function FormatListSessionHorizontal({ event, session_name, session_abbreviation, session_date }: FormatSessionListProps) {
+export function FormatListSessionHorizontal({
+    event,
+    session_name,
+    session_abbreviation,
+    session_date,
+}: FormatSessionListProps) {
     return (
-        <>
-            <div className="flex flex-row w-full justify-between items-center bg-white pr-4 rounded-xl">
-                <div className="w-1/6">
-                    <div className="flex justify-center items-center w-full h-14 bg-[#551FFF] rounded-xl">
-                        <p className="font-semibold text-xl text-white text-center">
-                            {session_abbreviation}
-                        </p>
-
-                    </div>
-                </div>
-                <div>
-                    <Link to={`/session-results/${event.year}/${event.round_number}/${session_abbreviation}`}>
-                        {session_name}
-                    </Link>
-                </div>
-                <div>
-
-                    <p>
-                        {convertSessionDate(session_date)}
-
+        <Link
+            to={`/session-results/${event.year}/${getEventSlug(event)}/${session_abbreviation}`}
+            className="group flex flex-row w-full justify-between items-center gap-3 bg-white border border-gray-100 shadow-xs hover:border-[#551FFF]/40 hover:shadow-sm transition-all pr-4 rounded-xl overflow-hidden"
+        >
+            <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-16 sm:w-20 shrink-0 flex justify-center items-center h-14 bg-[#551FFF] group-hover:bg-[#4614E0] transition-colors rounded-xl">
+                    <p className="font-semibold text-base sm:text-lg text-white text-center">
+                        {session_abbreviation}
                     </p>
                 </div>
+                <p className="font-medium text-sm sm:text-base text-gray-900 group-hover:text-[#551FFF] transition-colors truncate">
+                    {session_name}
+                </p>
             </div>
-
-        </>
+            <p className="text-xs sm:text-sm text-gray-500 shrink-0 text-right">
+                {convertSessionDate(session_date)}
+            </p>
+        </Link>
     )
 }
-export function FormatListSessionVertical({ event, session_name, session_abbreviation, session_date }: FormatSessionListProps) {
+
+export function FormatListSessionVertical({
+    event,
+    session_name,
+    session_abbreviation,
+    session_date,
+}: FormatSessionListProps) {
     return (
-        <>
-            <div className="flex flex-col h-full justify-between items-center bg-white  rounded-xl">
-                <div className="w-full">
-                    <div className="flex justify-center items-center w-full h-14 bg-[#551FFF] rounded-xl">
-                        <p className=" font-semibold text-xl text-white text-center">
-                            {session_abbreviation}
-                        </p>
-
-                    </div>
-                </div>
-                <div className="relative">
-                    <Link className="flex text-center w-1/2 wrap-break-words " to={`/session-results/${event.year}/${event.round_number}/${session_abbreviation}`}>
-                        {session_name}
-                    </Link>
-                </div>
-                <div className="flex justify-center items-center">
-
-                    <p className="text-center w-1/2 wrap-break-words">
-                        {convertSessionDate(session_date)}
-                    </p>
-                </div>
+        <Link
+            to={`/session-results/${event.year}/${getEventSlug(event)}/${session_abbreviation}`}
+            className="group flex flex-col h-full min-h-[156px] justify-between items-center bg-white border border-gray-100 shadow-xs hover:border-[#551FFF]/40 hover:shadow-sm transition-all pb-4 rounded-xl overflow-hidden"
+        >
+            <div className="w-full flex justify-center items-center h-14 bg-[#551FFF] group-hover:bg-[#4614E0] transition-colors rounded-xl">
+                <p className="font-semibold text-base sm:text-lg text-white text-center">
+                    {session_abbreviation}
+                </p>
             </div>
-
-        </>
+            <p className="px-2 text-center text-sm sm:text-base font-medium text-gray-900 group-hover:text-[#551FFF] transition-colors wrap-break-words">
+                {session_name}
+            </p>
+            <p className="px-2 text-center text-xs sm:text-sm text-gray-500 wrap-break-words">
+                {convertSessionDate(session_date)}
+            </p>
+        </Link>
     )
 }

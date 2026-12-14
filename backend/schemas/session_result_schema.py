@@ -7,6 +7,9 @@ from schemas.laps_schema import LapsSchema
 class SessionResultSchema(Schema):
     id = fields.Int()
     position = fields.Int()
+    status = fields.String()
+    gap_to_leader = fields.String()
+    total_time = fields.String()
     driver_id = fields.Int()
     session_id = fields.Int()
     qualifying_1 = fields.String()

@@ -4,13 +4,16 @@ import type { Lap } from "./lap"
 
 export type SessionResult = {
   id: number
-  position: number
-  qualifying_1: string
-  qualifying_2: string
-  qualifying_3: string
+  position: number | null
+  status: string | null
+  gap_to_leader: string | null
+  total_time: string | null
+  qualifying_1: string | null
+  qualifying_2: string | null
+  qualifying_3: string | null
   session_id: number
   driver: Driver
-  best_lap: Lap
+  best_lap: Lap | null
 
 }
 

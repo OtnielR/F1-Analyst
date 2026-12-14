@@ -5,6 +5,7 @@ class EventSchema(Schema):
     id = fields.Int(dump_only=True)
     year = fields.Int(required=True, validate=validate.Range(min=1900, max=2100))
     round_number = fields.String(required=True)
+    slug = fields.String(dump_only=True)
     country = fields.String()
     country_code = fields.String()
     location = fields.String()

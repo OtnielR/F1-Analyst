@@ -8,6 +8,7 @@ export type Event = {
   location: string,
   official_event_name: string,
   round_number: string,
+  slug?: string,
   session_1: string,
   session_1_abbreviation: string,
   session_1_date: string,
